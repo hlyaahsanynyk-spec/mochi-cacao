@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c9b7f5"><meta name="description" content="موچی کاکائویی؛ دوست گفت‌وگویی تو">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>موچی کاکائویی 💜</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#fce8f3,#eee7ff);color:#40334f;min-height:100vh;display:flex;justify-content:center}.app{width:min(100%,560px);height:100dvh;display:flex;flex-direction:column;background:#fff9ffcc;box-shadow:0 0 35px #9274b522}.top{padding:18px 16px;background:#d8cafa;text-align:center}.top h1{font-size:22px;margin:0 0 5px}.top p{margin:0;font-size:12px}.messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:85%;padding:12px 14px;border-radius:18px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:#f0eaff;border-bottom-right-radius:5px}.user{align-self:flex-end;background:#f9ddeb;border-bottom-left-radius:5px}.form{display:flex;gap:8px;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:#fff}.form input{flex:1;min-width:0;border:1px solid #d9c9ef;border-radius:22px;padding:12px;font:inherit;outline:none}.form button{border:0;border-radius:22px;background:#a98bdc;color:white;padding:0 18px;font:inherit}.note{text-align:center;font-size:10px;color:#887b94;padding:4px 10px 8px}
+</style>
+</head>
+<body><main class="app"><header class="top"><h1>موچی کاکائویی 💜</h1><p>سلام! من موچی‌ام، بیا گپ بزنیم 🌸</p></header><section class="messages" id="messages" aria-live="polite"><div class="bubble bot">سلاممم! من موچی‌ام 💜\nچی دوست داری بهم بگی؟</div></section><form class="form" id="form"><input id="input" autocomplete="off" placeholder="برای موچی بنویس..." aria-label="پیامت"><button>ارسال</button></form><div class="note">نسخه‌ی آزمایشی موچی؛ پاسخ‌ها از پیش‌نوشته‌شده‌اند و هوش مصنوعی واقعی نیست.</div></main>
+<script>
+const messages=document.getElementById('messages'),input=document.getElementById('input');
+function add(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const t=input.value.trim();if(!t)return;add(t,'user');input.value='';setTimeout(()=>{let r='چه جالب! بیشتر برام تعریف می‌کنی؟ 💜';if(/سلام|سلاو/.test(t))r='سلاممم! چه خوب اومدییی 🌸';else if(/خوبی|حالی/.test(t))r='من خوبم، مخصوصاً حالا که اومدی! تو چطوری؟';else if(/اسم/.test(t))r='اسم من موچی کاکائوییه! 🍫';else if(/خداحافظ|فعلا/.test(t))r='فعلاًاا، زود برگرد 💜';else if(/دوستت دارم/.test(t))r='منم از هم‌صحبتی باهات خوشحالم! 🥹';add(r,'bot')},450)});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
